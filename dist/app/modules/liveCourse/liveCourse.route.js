@@ -1,0 +1,24 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.LiveCourseRoutes = void 0;
+const express_1 = __importDefault(require("express"));
+const validateRequest_1 = __importDefault(require("../../middlewares/validateRequest"));
+const liveCourse_controller_1 = require("./liveCourse.controller");
+const liveCourse_validation_1 = require("./liveCourse.validation");
+const router = express_1.default.Router();
+router.post('/addLiveCourse', (0, validateRequest_1.default)(liveCourse_validation_1.LiveCourseValidation.addLiveCourseValidation), liveCourse_controller_1.LiveCourseController.addLiveCourse);
+router.get('/:id', liveCourse_controller_1.LiveCourseController.getSingleLiveCourse);
+router.patch('/:id', liveCourse_controller_1.LiveCourseController.updateLiveCourse);
+router.delete('/:id', liveCourse_controller_1.LiveCourseController.deleteLiveCourse);
+router.get('/', liveCourse_controller_1.LiveCourseController.getLiveCourses);
+router.patch('/addTopic/:liveCourseId', (0, validateRequest_1.default)(liveCourse_validation_1.LiveCourseValidation.addTopicValidation), liveCourse_controller_1.LiveCourseController.addTopicToLiveCourse);
+router.delete('/deleteTopic/:liveCourseId/:topicId', liveCourse_controller_1.LiveCourseController.deleteTopicFromLiveCourse);
+router.patch('/addVideo/:liveCourseId/:topicId', (0, validateRequest_1.default)(liveCourse_validation_1.LiveCourseValidation.addVideoValidation), liveCourse_controller_1.LiveCourseController.addVideoToTopic);
+router.delete('/deleteVideo/:liveCourseId/:topicId/:videoId', liveCourse_controller_1.LiveCourseController.deleteVideoFromTopic);
+router.patch('/addTopicToUser/:userId/:liveCourseId/:topicId', liveCourse_controller_1.LiveCourseController.addTopicToUser);
+router.delete('/deleteTopicFromUser/:userId/:liveCourseId/:topicId', liveCourse_controller_1.LiveCourseController.deleteTopicFromUser);
+router.patch('/publish-status/:id', liveCourse_controller_1.LiveCourseController.updatePublishedStatus);
+exports.LiveCourseRoutes = router;
